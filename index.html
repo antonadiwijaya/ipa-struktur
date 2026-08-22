@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MPI IPA Kelas 8 - Struktur dan Fungsi Tubuh Makhluk Hidup</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #1e5631;
+      --secondary: #4c9a2a;
+      --accent-materi: #10b981;
+      --accent-lkpd: #0284c7;
+      --accent-latihan: #f59e0b;
+      --accent-game: #8b5cf6;
+      --accent-ujian: #ef4444;
+      --text-dark: #1f2937;
+      --bg-light: #f8fafc;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      color: var(--text-dark);
+    }
+
+    header {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      color: white;
+      text-align: center;
+      padding: 25px 20px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    header h1 {
+      font-size: 2.2rem;
+      margin-bottom: 5px;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+    }
+
+    header p {
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+
+    main {
+      flex: 1;
+      max-width: 1000px;
+      width: 90%;
+      margin: 30px auto;
+      position: relative;
+    }
+
+    /* Container Halaman Depan */
+    #main-menu-container {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+      animation: fadeIn 0.5s ease-in-out;
+    }
+
+    /* Menu Utama Grid */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 20px;
+    }
+
+    .menu-card {
+      background: white;
+      border-radius: 16px;
+      padding: 25px 15px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-8px) scale(1.03);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+    }
+
+    .menu-card i {
+      font-size: 2.8rem;
+    }
+
+    .menu-card h3 {
+      font-size: 1.1rem;
+      color: var(--text-dark);
+    }
+
+    /* Warna Ikon Menu */
+    .menu-card[data-target="materi"] i { color: var(--accent-materi); }
+    .menu-card[data-target="lkpd"] i { color: var(--accent-lkpd); }
+    .menu-card[data-target="latihan"] i { color: var(--accent-latihan); }
+    .menu-card[data-target="game"] i { color: var(--accent-game); }
+    .menu-card[data-target="ujian"] i { color: var(--accent-ujian); }
+
+    /* BANNER ESTETIK DI BAWAH MENU */
+    .welcome-banner {
+      background: white;
+      border-radius: 20px;
+      padding: 25px 30px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      overflow: hidden;
+      position: relative;
+      background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+    }
+
+    .banner-text {
+      flex: 1;
+      max-width: 550px;
+    }
+
+    .banner-text h2 {
+      color: var(--primary);
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .banner-text p {
+      color: #4a5568;
+      font-size: 0.98rem;
+      line-height: 1.5;
+      margin-bottom: 15px;
+    }
+
+    .banner-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(45deg, var(--accent-materi), var(--primary));
+      color: white;
+      padding: 10px 20px;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 0.9rem;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .banner-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(16, 185, 129, 0.4);
+    }
+
+    .banner-image {
+      width: 220px;
+      height: auto;
+      flex-shrink: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .banner-image svg {
+      width: 100%;
+      height: auto;
+      filter: drop-shadow(0 8px 12px rgba(0,0,0,0.1));
+    }
+
+    /* Konten Halaman */
+    .content-page {
+      display: none;
+      background: white;
+      border-radius: 16px;
+      padding: 30px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      animation: slideUp 0.4s ease-out;
+    }
+
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #edf2f7;
+      color: var(--text-dark);
+      border: none;
+      padding: 10px 18px;
+      border-radius: 20px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 20px;
+      transition: background 0.2s;
+    }
+
+    .btn-back:hover {
+      background: #e2e8f0;
+    }
+
+    .page-title {
+      border-bottom: 3px solid var(--primary);
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* LKPD Styles */
+    .lkpd-section {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-left: 5px solid var(--accent-lkpd);
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 25px;
+    }
+
+    .lkpd-section h3 {
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .table-responsive {
+      overflow-x: auto;
+      margin-top: 12px;
+    }
+
+    .lkpd-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      min-width: 500px;
+    }
+
+    .lkpd-table th, .lkpd-table td {
+      border: 1px solid #cbd5e0;
+      padding: 10px 12px;
+      text-align: center;
+      font-size: 0.95rem;
+    }
+
+    .lkpd-table th {
+      background: #edf2f7;
+      color: var(--text-dark);
+    }
+
+    .lkpd-table td:nth-child(2) {
+      text-align: left;
+    }
+
+    /* Tab Materi & Game */
+    .tab-container {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .tab-btn {
+      padding: 10px 18px;
+      border: 1px solid var(--primary);
+      background: #e2e8f0;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      color: #334155;
+      transition: all 0.3s;
+    }
+
+    .tab-btn:hover {
+      background-color: #cbd5e1;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: white;
+      box-shadow: 0 4px 6px -1px rgba(30, 86, 49, 0.3);
+    }
+
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    /* Game Style */
+    .game-level { display: none; }
+    .game-level.active { display: block; }
+
+    .drag-container {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 15px;
+      margin: 0 auto 25px auto;
+      max-width: 900px;
+      min-height: 90px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+    }
+
+    .draggable {
+      background-color: #10b981;
+      color: white;
+      padding: 10px 18px;
+      border-radius: 8px;
+      cursor: grab;
+      font-weight: 600;
+      font-size: 0.95rem;
+      user-select: none;
+      transition: transform 0.2s, background-color 0.2s;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .draggable:active { cursor: grabbing; transform: scale(1.05); }
+    .draggable.correct { background-color: #16a34a !important; cursor: default; }
+    .draggable.incorrect { animation: shake 0.3s; background-color: #dc2626; }
+
+    .drop-container {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      max-width: 900px;
+      margin: 0 auto;
+      flex-wrap: wrap;
+    }
+
+    .drop-zone {
+      background: #ffffff;
+      border: 2px dashed #94a3b8;
+      border-radius: 12px;
+      min-height: 200px;
+      padding: 15px;
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1 1 250px;
+    }
+
+    .drop-zone h3 { 
+      margin: 0 0 10px 0; 
+      padding-bottom: 8px; 
+      border-bottom: 2px solid #f1f5f9; 
+      color: #1e293b;
+      font-size: 1.1rem;
+      text-align: center;
+    }
+
+    .score-board { font-size: 1.2rem; font-weight: bold; margin-top: 25px; color: #1e5631; text-align: center; }
+    
+    button.reset-btn {
+      background-color: #0f172a;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      font-size: 0.95rem;
+      border-radius: 6px;
+      cursor: pointer;
+      margin: 15px auto 0 auto;
+      display: block;
+    }
+    button.reset-btn:hover { background-color: #334155; }
+
+    /* Kuis / Ujian / Latihan Styles */
+    .question-block {
+      margin-bottom: 20px;
+      padding: 18px;
+      background: #f8fafc;
+      border-radius: 10px;
+      border-left: 5px solid var(--primary);
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .options label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: white;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e0;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .options label:hover {
+      background: #edf2f7;
+    }
+
+    .option-btn {
+      padding: 10px 14px;
+      text-align: left;
+      background: white;
+      border: 1px solid #cbd5e0;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: 0.95rem;
+    }
+
+    .option-btn:hover {
+      background: #edf2f7;
+    }
+
+    .submit-btn {
+      background: var(--accent-lkpd);
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      font-weight: bold;
+      margin-top: 15px;
+    }
+
+    .start-btn {
+      background: var(--accent-ujian);
+      color: white;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      font-weight: bold;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .result-box {
+      margin-top: 20px;
+      padding: 20px;
+      border-radius: 10px;
+      display: none;
+    }
+
+    /* Timer Styles */
+    .timer-container {
+      background: #fff0f3;
+      color: var(--accent-ujian);
+      border: 2px solid var(--accent-ujian);
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 2px 8px rgba(239, 68, 68, 0.2);
+    }
+
+    .timer-warning {
+      animation: pulse 1s infinite alternate;
+      background: var(--accent-ujian) !important;
+      color: white !important;
+    }
+
+    @keyframes pulse {
+      from { transform: scale(1); }
+      to { transform: scale(1.05); }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-5px); }
+      40%, 80% { transform: translateX(5px); }
+    }
+
+    footer {
+      background: rgba(0, 0, 0, 0.2);
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: auto;
+      font-size: 0.95rem;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Media Query Responsif Banner */
+    @media (max-width: 768px) {
+      .welcome-banner {
+        flex-direction: column-reverse;
+        text-align: center;
+      }
+      .banner-text h2 {
+        justify-content: center;
+      }
+      .banner-image {
+        width: 160px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>MEDIA PEMBELAJARAN INTERAKTIF (MPI)</h1>
+    <p>IPA Kelas 8: Bab 2 - Struktur dan Fungsi Tubuh Makhluk Hidup</p>
+  </header>
+
+  <main>
+    <!-- MAIN MENU CONTAINER (MENU + BANNER GAMBAR) -->
+    <div id="main-menu-container">
+      
+      <!-- MENU GRID UTAMA -->
+      <div class="menu-grid">
+        <div class="menu-card" data-target="materi">
+          <i class="fa-solid fa-heart-pulse"></i>
+          <h3>Materi Pembelajaran</h3>
+        </div>
+        <div class="menu-card" data-target="lkpd">
+          <i class="fa-solid fa-file-pen"></i>
+          <h3>LKPD</h3>
+        </div>
+        <div class="menu-card" data-target="latihan">
+          <i class="fa-solid fa-pen-to-square"></i>
+          <h3>Soal Latihan</h3>
+        </div>
+        <div class="menu-card" data-target="game">
+          <i class="fa-solid fa-gamepad"></i>
+          <h3>Game Interaktif</h3>
+        </div>
+        <div class="menu-card" data-target="ujian">
+          <i class="fa-solid fa-award"></i>
+          <h3>Ujian Sumatif</h3>
+        </div>
+      </div>
+
+      <!-- BANNER ILUSTRASI DI RUANG KOSONG BAWAH MENU -->
+      <div class="welcome-banner">
+        <div class="banner-text">
+          <h2><i class="fa-solid fa-notes-medical" style="color: var(--accent-materi);"></i> Jelajahi Organisme Tubuh!</h2>
+          <p>Pelajari bagaimana makanan dicerna, darah dipompa ke seluruh tubuh, serta bagaimana paru-paru dan ginjal bekerja menjaga keseimbangan tubuhmu! Uji pemahamanmu secara seru dan interaktif!</p>
+          <div class="banner-btn" onclick="openPage('materi')">
+            <i class="fa-solid fa-rocket"></i> Mulai Belajar Sekarang
+          </div>
+        </div>
+        
+        <!-- Gambar Ilustrasi Vektor Sistem Tubuh (SVG) -->
+        <div class="banner-image">
+          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="100" cy="100" r="70" fill="#E0F2FE"/>
+            <!-- Ikon Jantung & Sirkulasi -->
+            <path d="M100 135 C100 135 65 105 65 85 C65 72 75 62 88 62 C95 62 100 66 100 66 C100 66 105 62 112 62 C125 62 135 72 135 85 C135 105 100 135 100 135 Z" fill="#EF4444" stroke="#B91C1C" stroke-width="3"/>
+            <!-- Garis Gelombang Detak Jantung / ECG -->
+            <path d="M50 100 L75 100 L82 85 L90 115 L98 90 L105 105 L112 100 L150 100" fill="none" stroke="#0284C7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Bintang hiasan -->
+            <path d="M160 40 L163 48 L171 51 L163 54 L160 62 L157 54 L149 51 L157 48 Z" fill="#F59E0B"/>
+            <path d="M35 60 L37 65 L42 67 L37 69 L35 74 L33 69 L28 67 L33 65 Z" fill="#10B981"/>
+          </svg>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- HALAMAN MATERI -->
+    <div id="materi" class="content-page">
+      <button class="btn-back" onclick="showMainMenu()"><i class="fa-solid fa-arrow-left"></i> Kembali ke Menu</button>
+      <div class="page-title">
+        <h2><i class="fa-solid fa-heart-pulse"></i> Materi Pembelajaran</h2>
+      </div>
+      
+      <div class="tab-container">
+        <button class="tab-btn active" onclick="switchTab('sub1', event)">1. Makanan & Sistem Pencernaan</button>
+        <button class="tab-btn" onclick="switchTab('sub2', event)">2. Sistem Peredaran Darah</button>
+        <button class="tab-btn" onclick="switchTab('sub3', event)">3. Sistem Pernapasan & Ekskresi</button>
+      </div>
+
+      <div id="sub1" class="tab-content active">
+        <h3>Makanan dan Sistem Pencernaan</h3>
+        <p style="margin-top:10px;">Tubuh membutuhkan <b>nutrisi</b> sebagai sumber energi, pertumbuhan, dan pemeliharaan sel. Nutrisi utama meliputi Karbohidrat, Protein, Lemak, Vitamin, Mineral, dan Air.</p>
+        <p style="margin-top:10px;"><b>Saluran Pencernaan Manusia:</b></p>
+        <ul style="margin-left: 20px; margin-top: 8px; line-height: 1.6;">
+          <li><b>Mulut:</b> Pencernaan mekanis (gigi & lidah) dan kimiawis oleh enzim <i>ptialin/amilase</i> (mengubah amilum jadi glukosa).</li>
+          <li><b>Kerongkongan (Esofagus):</b> Terjadi gerakan <i>peristaltik</i> meremas dan mendorong makanan menuju lambung.</li>
+          <li><b>Lambung:</b> Pencernaan kimiawis dengan bantuan asam klorida (HCl) untuk membunuh kuman, enzim <i>pepsin</i> (memecah protein jadi pepton), dan <i>renin</i> (mengendapkan kasein susu).</li>
+          <li><b>Usus Halus:</b> Tempat pencernaan kimiawis sempurna dan <i>penyerapan sari-sari makanan</i> (melalui jonjot/vili usus). Mengandalkan enzim tripsin, lipase, dan amilase dari pankreas serta empedu dari hati.</li>
+          <li><b>Usus Besar:</b> Tempat penyerapan air, pembusukan sisa makanan oleh bakteri <i>E. coli</i>, dan pembentukan feses.</li>
+          <li><b>Anus:</b> Saluran muara akhir pengeluaran feses.</li>
+        </ul>
+      </div>
+
+      <div id="sub2" class="tab-content">
+        <h3>Sistem Peredaran Darah (Transportasi)</h3>
+        <p style="margin-top:10px;">Sistem peredaran darah berfungsi mengedarkan oksigen, nutrisi, hormon, dan mengangkut sisa metabolisme.</p>
+        <p style="margin-top:10px;"><b>Komponen Penyusun Darah:</b></p>
+        <ul style="margin-left: 20px; margin-top: 8px; line-height: 1.6;">
+          <li><b>Plasma Darah:</b> Cairan darah pengangkut sari makanan, hormon, dan sisa metabolisme.</li>
+          <li><b>Sel Darah Merah (Eritrosit):</b> Mengandung <i>hemoglobin</i> pengangkut oksigen ($\text{O}_2$).</li>
+          <li><b>Sel Darah Putih (Leukosit):</b> Berfungsi membunuh kuman/sistem imunitas tubuh.</li>
+          <li><b>Keping Darah (Trombosit):</b> Berperan dalam proses <i>pembekuan darah</i> saat luka.</li>
+        </ul>
+        <p style="margin-top:12px;"><b>Organ Peredaran Darah & Mekanisme:</b></p>
+        <ul style="margin-left: 20px; margin-top: 8px; line-height: 1.6;">
+          <li><b>Jantung:</b> Memiliki 4 ruang (Serambi Kanan/Kiri, Bilik Kanan/Kiri). Bilik kiri berdinding paling tebal karena memompa darah ke seluruh tubuh.</li>
+          <li><b>Pembuluh Darah:</b> <i>Arteri</i> (nadi, keluar dari jantung, kaya $\text{O}_2$), <i>Vena</i> (balik, menuju jantung, kaya $\text{CO}_2$), dan <i>Kapiler</i> (halus, tempat pertukaran zat).</li>
+          <li><b>Peredaran Darah Besar:</b> Jantung (Bilik Kiri) &rarr; Seluruh Tubuh &rarr; Jantung (Serambi Kanan).</li>
+          <li><b>Peredaran Darah Kecil:</b> Jantung (Bilik Kanan) &rarr; Paru-paru &rarr; Jantung (Serambi Kiri).</li>
+        </ul>
+      </div>
+
+      <div id="sub3" class="tab-content">
+        <h3>Sistem Pernapasan dan Ekskresi</h3>
+        <p style="margin-top:10px;"><b>1. Sistem Pernapasan (Respirasi):</b> Memperoleh $\text{O}_2$ untuk pembakaran sari makanan dan mengeluarkan $\text{CO}_2$ beserta uap air.</p>
+        <ul style="margin-left: 20px; margin-top: 8px; line-height: 1.6;">
+          <li><b>Organ Pernapasan:</b> Hidung &rarr; Faring &rarr; Laring &rarr; Trakea (Tenggorokan) &rarr; Bronkus &rarr; Bronkiolus &rarr; Alveolus.</li>
+          <li><b>Alveolus:</b> Gelembung udara tempat pertukaran gas $\text{O}_2$ dan $\text{CO}_2$ secara difusi.</li>
+        </ul>
+        <p style="margin-top:12px;"><b>2. Sistem Ekskresi:</b> Pengeluaran sisa-sisa metabolisme yang sudah tidak dibutuhkan tubuh.</p>
+        <ul style="margin-left: 20px; margin-top: 8px; line-height: 1.6;">
+          <li><b>Ginjal:</b> Menyaring darah dan mengeluarkan sisa metabolisme berupa <i>urine</i> (melalui proses filtrasi, reabsorpsi, dan augmentasi).</li>
+          <li><b>Paru-paru:</b> Mengeluarkan karbondioksida ($\text{CO}_2$) dan uap air ($\text{H}_2\text{O}$).</li>
+          <li><b>Kulit:</b> Mengeluarkan <i>keringat</i> serta mengatur suhu tubuh.</li>
+          <li><b>Hati:</b> Mengeluarkan <i>getah empedu</i> dan menawarkan racun.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- HALAMAN LKPD -->
+    <div id="lkpd" class="content-page">
+      <button class="btn-back" onclick="showMainMenu()"><i class="fa-solid fa-arrow-left"></i> Kembali ke Menu</button>
+      <div class="page-title">
+        <h2><i class="fa-solid fa-file-pen"></i> Lembar Kerja Peserta Didik (LKPD)</h2>
+      </div>
+
+      <!-- AKTIVITAS 1 -->
+      <div class="lkpd-section">
+        <h3>Aktivitas 1: Makanan dan Sistem Pencernaan</h3>
+        <p><b>Tujuan:</b> Mengidentifikasi fungsi organ dan enzim pencernaan makanan.</p>
+        <p style="margin-top: 5px;"><b>Instruksi:</b> Pilihlah jawaban organ atau zat yang tepat sesuai dengan deskripsi berikut!</p>
+        
+        <div class="table-responsive">
+          <table class="lkpd-table">
+            <thead>
+              <tr>
+                <th width="8%">No</th>
+                <th>Deskripsi / Fungsi Proses Pencernaan</th>
+                <th width="20%">Mulut / Pepsin</th>
+                <th width="20%">Usus Halus / Ptialin</th>
+                <th width="20%">Usus Besar / HCl</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td align="center">1</td>
+                <td>Organ pertama tempat pencernaan mekanis dan pencernaan kimiawis dimulai</td>
+                <td align="center"><input type="radio" name="lk_a1_1" value="mulut"></td>
+                <td align="center"><input type="radio" name="lk_a1_1" value="usus_halus"></td>
+                <td align="center"><input type="radio" name="lk_a1_1" value="usus_besar"></td>
+              </tr>
+              <tr>
+                <td align="center">2</td>
+                <td>Enzim di mulut yang mengubah karbohidrat (amilum) menjadi gula sederhana</td>
+                <td align="center"><input type="radio" name="lk_a1_2" value="pepsin"></td>
+                <td align="center"><input type="radio" name="lk_a1_2" value="ptialin"></td>
+                <td align="center"><input type="radio" name="lk_a1_2" value="hcl"></td>
+              </tr>
+              <tr>
+                <td align="center">3</td>
+                <td>Organ utama tempat pencernaan kimiawis sempurna dan penyerapan sari makanan</td>
+                <td align="center"><input type="radio" name="lk_a1_3" value="mulut"></td>
+                <td align="center"><input type="radio" name="lk_a1_3" value="usus_halus"></td>
+                <td align="center"><input type="radio" name="lk_a1_3" value="usus_besar"></td>
+              </tr>
+              <tr>
+                <td align="center">4</td>
+                <td>Enzim di lambung yang berfungsi memecah molekul protein menjadi pepton</td>
+                <td align="center"><input type="radio" name="lk_a1_4" value="pepsin"></td>
+                <td align="center"><input type="radio" name="lk_a1_4" value="ptialin"></td>
+                <td align="center"><input type="radio" name="lk_a1_4" value="hcl"></td>
+              </tr>
+              <tr>
+                <td align="center">5</td>
+                <td>Organ pencernaan tempat penyerapan air kembali dan pembentukan feses</td>
+                <td align="center"><input type="radio" name="lk_a1_5" value="mulut"></td>
+                <td align="center"><input type="radio" name="lk_a1_5" value="usus_halus"></td>
+                <td align="center"><input type="radio" name="lk_a1_5" value="usus_besar"></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- AKTIVITAS 2 -->
+      <div class="lkpd-section">
+        <h3>Aktivitas 2: Sistem Peredaran Darah</h3>
+        <p><b>Tujuan:</b> Menganalisis peran komponen darah dan organ peredaran darah.</p>
+        <p style="margin-top: 5px;"><b>Instruksi:</b> Tentukan komponen atau pembuluh darah yang tepat!</p>
+        
+        <div class="table-responsive">
+          <table class="lkpd-table">
+            <thead>
+              <tr>
+                <th width="8%">No</th>
+                <th>Karakteristik / Fungsi Komponen Sirkulasi</th>
+                <th width="20%">Eritrosit / Arteri</th>
+                <th width="20%">Leukosit / Vena</th>
+                <th width="20%">Trombosit / Kapiler</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td align="center">1</td>
+                <td>Sel darah yang mengandung hemoglobin dan mengangkut oksigen ke seluruh tubuh</td>
+                <td align="center"><input type="radio" name="lk_a2_1" value="eritrosit"></td>
+                <td align="center"><input type="radio" name="lk_a2_1" value="leukosit"></td>
+                <td align="center"><input type="radio" name="lk_a2_1" value="trombosit"></td>
+              </tr>
+              <tr>
+                <td align="center">2</td>
+                <td>Komponen darah yang berperan membasmi kuman penyakit / imunitas tubuh</td>
+                <td align="center"><input type="radio" name="lk_a2_2" value="eritrosit"></td>
+                <td align="center"><input type="radio" name="lk_a2_2" value="leukosit"></td>
+                <td align="center"><input type="radio" name="lk_a2_2" value="trombosit"></td>
+              </tr>
+              <tr>
+                <td align="center">3</td>
+                <td>Keping darah yang berfungsi penting dalam pembekuan darah saat terjadi luka</td>
+                <td align="center"><input type="radio" name="lk_a2_3" value="eritrosit"></td>
+                <td align="center"><input type="radio" name="lk_a2_3" value="leukosit"></td>
+                <td align="center"><input type="radio" name="lk_a2_3" value="trombosit"></td>
+              </tr>
+              <tr>
+                <td align="center">4</td>
+                <td>Pembuluh darah tebal dan elastis yang mengalirkan darah keluar meninggalkan jantung</td>
+                <td align="center"><input type="radio" name="lk_a2_4" value="arteri"></td>
+                <td align="center"><input type="radio" name="lk_a2_4" value="vena"></td>
+                <td align="center"><input type="radio" name="lk_a2_4" value="kapiler"></td>
+              </tr>
+              <tr>
+                <td align="center">5</td>
+                <td>Pembuluh darah balik yang membawa darah kaya CO2 menuju kembali ke jantung</td>
+                <td align="center"><input type="radio" name="lk_a2_5" value="arteri"></td>
+                <td align="center"><input type="radio" name="lk_a2_5" value="vena"></td>
+                <td align="center"><input type="radio" name="lk_a2_5" value="kapiler"></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- AKTIVITAS 3 -->
+      <div class="lkpd-section">
+        <h3>Aktivitas 3: Sistem Pernapasan dan Ekskresi</h3>
+        <p><b>Tujuan:</b> Menghubungkan organ ekskresi dan pernapasan dengan zat sisa yang dikeluarkan.</p>
+        <p style="margin-top: 5px;"><b>Instruksi:</b> Pilih organ ekskresi/pernapasan yang memproduksi atau mengeluarkan zat sisa tersebut!</p>
+        
+        <div class="table-responsive">
+          <table class="lkpd-table">
+            <thead>
+              <tr>
+                <th width="8%">No</th>
+                <th>Zat Sisa Metabolisme / Proses Tubuh</th>
+                <th width="18%">Ginjal</th>
+                <th width="18%">Paru-paru</th>
+                <th width="18%">Kulit</th>
+                <th width="18%">Hati</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td align="center">1</td>
+                <td>Penyaringan darah dan pembentukan urine (air sisa metabolisme)</td>
+                <td align="center"><input type="radio" name="lk_a3_1" value="ginjal"></td>
+                <td align="center"><input type="radio" name="lk_a3_1" value="paru"></td>
+                <td align="center"><input type="radio" name="lk_a3_1" value="kulit"></td>
+                <td align="center"><input type="radio" name="lk_a3_1" value="hati"></td>
+              </tr>
+              <tr>
+                <td align="center">2</td>
+                <td>Pengeluaran gas Karbondioksida (CO2) dan uap air saat menghembuskan napas</td>
+                <td align="center"><input type="radio" name="lk_a3_2" value="ginjal"></td>
+                <td align="center"><input type="radio" name="lk_a3_2" value="paru"></td>
+                <td align="center"><input type="radio" name="lk_a3_2" value="kulit"></td>
+                <td align="center"><input type="radio" name="lk_a3_2" value="hati"></td>
+              </tr>
+              <tr>
+                <td align="center">3</td>
+                <td>Pengeluaran keringat serta membantu pengatur suhu tubuh</td>
+                <td align="center"><input type="radio" name="lk_a3_3" value="ginjal"></td>
+                <td align="center"><input type="radio" name="lk_a3_3" value="paru"></td>
+                <td align="center"><input type="radio" name="lk_a3_3" value="kulit"></td>
+                <td align="center"><input type="radio" name="lk_a3_3" value="hati"></td>
+              </tr>
+              <tr>
+                <td align="center">4</td>
+                <td>Sertaan pembongkaran eritrosit rusak dan penghasil zat warna empedu (bilirubin)</td>
+                <td align="center"><input type="radio" name="lk_a3_4" value="ginjal"></td>
+                <td align="center"><input type="radio" name="lk_a3_4" value="paru"></td>
+                <td align="center"><input type="radio" name="lk_a3_4" value="kulit"></td>
+                <td align="center"><input type="radio" name="lk_a3_4" value="hati"></td>
+              </tr>
+              <tr>
+                <td align="center">5</td>
+                <td>Tempat pertukaran gas oksigen dan karbondioksida di dalam Alveolus</td>
+                <td align="center"><input type="radio" name="lk_a3_5" value="ginjal"></td>
+                <td align="center"><input type="radio" name="lk_a3_5" value="paru"></td>
+                <td align="center"><input type="radio" name="lk_a3_5" value="kulit"></td>
+                <td align="center"><input type="radio" name="lk_a3_5" value="hati"></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <button class="submit-btn" onclick="checkLKPD()">Kirim & Evaluasi Jawaban LKPD</button>
+      <div id="lkpd-result" class="result-box"></div>
+    </div>
+
+    <!-- HALAMAN SOAL LATIHAN -->
+    <div id="latihan" class="content-page">
+      <button class="btn-back" onclick="showMainMenu()"><i class="fa-solid fa-arrow-left"></i> Kembali ke Menu</button>
+      <div class="page-title">
+        <h2><i class="fa-solid fa-pen-to-square"></i> Soal Latihan Mandiri</h2>
+      </div>
+      <p style="margin-bottom: 15px; color: #4a5568;">Klik pada salah satu pilihan jawaban untuk melihat pembahasan secara otomatis!</p>
+      
+      <div id="latihan-container">
+        <!-- Soal 1 -->
+        <div class="question-block">
+          <p><b>1. Enzim yang dihasilkan oleh kelenjar ludah di dalam mulut dan berfungsi memecah amilum menjadi maltosa/glukosa adalah...</b></p>
+          <div class="options">
+            <button class="option-btn" onclick="checkLatihan(this, true, ' Betul! Enzim Ptialin (amilase mulut) berfungsi merubah amilum (karbohidrat) menjadi glukosa/maltosa.')">A. Ptialin / Amilase</button>
+            <button class="option-btn" onclick="checkLatihan(this, false, ' Salah. Enzim Pepsin terdapat di dalam lambung untuk memecah protein.')">B. Pepsin</button>
+            <button class="option-btn" onclick="checkLatihan(this, false, ' Salah. Enzim Lipase berfungsi memecah lemak menjadi asam lemak dan gliserol.')">C. Lipase</button>
+          </div>
+          <p class="feedback" style="margin-top: 10px; font-weight: bold;"></p>
+        </div>
+
+        <!-- Soal 2 -->
+        <div class="question-block">
+          <p><b>2. Komponen darah manusia yang berfungsi penting dalam melawan kuman penyakit dan menjaga sistem imunitas tubuh adalah...</b></p>
+          <div class="options">
+            <button class="option-btn" onclick="checkLatihan(this, false, ' Salah. Eritrosit (sel darah merah) berfungsi mengangkut oksigen.')">A. Sel Darah Merah (Eritrosit)</button>
+            <button class="option-btn" onclick="checkLatihan(this, true, ' Betul! Sel Darah Putih (Leukosit) berperan membunuh patogen dan menjaga imunitas.')">B. Sel Darah Putih (Leukosit)</button>
+            <button class="option-btn" onclick="checkLatihan(this, false, ' Salah. Trombosit berfungsi membantu pembekuan darah.')">C. Keping Darah (Trombosit)</button>
+          </div>
+          <p class="feedback" style="margin-top: 10px; font-weight: bold;"></p>
+        </div>
+
+        <!-- Soal 3 -->
+        <div class="question-block">
+          <p><b>3. Pembuluh darah yang elastis, tebal, dan bertugas membawa darah kaya oksigen keluar dari jantung ke seluruh tubuh adalah...</b></p>
+          <div class="options">
+            <button class="option-btn" onclick="checkLatihan(this, true, ' Betul! Pembuluh Arteri (Nadi) membawa darah kaya O2 meninggalkan jantung.')">A. Arteri (Pembuluh Nadi)</button>
+            <button class="option-btn" onclick="checkLatihan(this, false, ' Salah. Vena membawa darah kembali ke jantung dan banyak mengandung CO2.')">B. Vena (Pembuluh Balik)</button>
+            <button class="option-btn" onclick="checkLatihan(this, false, ' Salah. Kapiler adalah pembuluh halus tempat terjadinya pertukaran zat.')">C. Pembuluh Kapiler</button>
+          </div>
+          <p class="feedback" style="margin-top: 10px; font-weight: bold;"></p>
+        </div>
+
+        <!-- Soal 4 -->
+        <div class="question-block">
+          <p><b>4. Pertukaran gas Oksigen (O2) dan Karbondioksida (CO2) pada organ paru-paru terjadi secara difusi tepatnya di dalam...</b></p>
+          <div class="options">
+            <button class="option-btn" onclick="checkLatihan(this, false, ' Salah. Trakea adalah saluran batang tenggorokan.')">A. Trakea</button>
+            <button class="option-btn" onclick="checkLatihan(this, false, ' Salah. Bronkus adalah cabang dari batang tenggorokan.')">B. Bronkus</button>
+            <button class="option-btn" onclick="checkLatihan(this, true, ' Betul! Alveolus merupakan kantung udara tempat terjadinya pertukaran O2 dan CO2.')">C. Alveolus</button>
+          </div>
+          <p class="feedback" style="margin-top: 10px; font-weight: bold;"></p>
+        </div>
+
+        <!-- Soal 5 -->
+        <div class="question-block">
+          <p><b>5. Organ ekskresi utama manusia yang bertugas menyaring sisa-sisa metabolisme dari dalam darah dan menghasilkannya dalam bentuk urine adalah...</b></p>
+          <div class="options">
+            <button class="option-btn" onclick="checkLatihan(this, true, ' Betul! Ginjal menyaring darah dan membuang sisa metabolisme melalui urine.')">A. Ginjal</button>
+            <button class="option-btn" onclick="checkLatihan(this, false, ' Salah. Paru-paru mengekskresikan CO2 dan uap air.')">B. Paru-paru</button>
+            <button class="option-btn" onclick="checkLatihan(this, false, ' Salah. Kulit mengekskresikan keringat.')">C. Kulit</button>
+          </div>
+          <p class="feedback" style="margin-top: 10px; font-weight: bold;"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- HALAMAN GAME INTERAKTIF -->
+    <div id="game" class="content-page">
+      <button class="btn-back" onclick="showMainMenu()"><i class="fa-solid fa-arrow-left"></i> Kembali ke Menu</button>
+      
+      <div class="page-title">
+        <h2><i class="fa-solid fa-gamepad"></i> Game Interaktif</h2>
+      </div>
+
+      <div> 
+          <br><b><p style="text-align: center;"> Silahkan pilih kategori level game !</p></b><br>
+       </div>
+
+      <!-- Navigation Tabs Game -->
+      <div class="tab-container">
+          <button class="tab-btn active" onclick="switchLevel(1)">Level 1: Kelompok Sistem Organ</button>
+          <button class="tab-btn" onclick="switchLevel(2)">Level 2: Peran & Fungsi Enzim/Zat</button>
+          <button class="tab-btn" onclick="switchLevel(3)">Level 3: Organ Ekskresi & Hasilnya</button>
+      </div>
+
+      <div> 
+          <br><b><p style="text-align: center;"> Silahkan "Drag and Drop" kotak di bawah ini pada area yang sesuai !</p></b><br>
+       </div>
+      
+      <!-- ================= LEVEL 1 ================= -->
+      <div id="level1" class="game-level active">
+          <div class="drag-container">
+              <div class="draggable" draggable="true" id="l1-1" data-category="pencernaan">Lambung</div>
+              <div class="draggable" draggable="true" id="l1-2" data-category="sirkulasi">Jantung</div>
+              <div class="draggable" draggable="true" id="l1-3" data-category="respirasi_ekskresi">Ginjal</div>
+              <div class="draggable" draggable="true" id="l1-4" data-category="pencernaan">Usus Halus</div>
+              <div class="draggable" draggable="true" id="l1-5" data-category="sirkulasi">Pembuluh Arteri</div>
+              <div class="draggable" draggable="true" id="l1-6" data-category="respirasi_ekskresi">Paru-paru</div>
+              <div class="draggable" draggable="true" id="l1-7" data-category="pencernaan">Esofagus</div>
+              <div class="draggable" draggable="true" id="l1-8" data-category="sirkulasi">Pembuluh Vena</div>
+          </div>
+
+          <div class="drop-container">
+              <div class="drop-zone" data-category="pencernaan">
+                  <h3 style="color: #16a34a;">Sistem Pencernaan</h3>
+              </div>
+              <div class="drop-zone" data-category="sirkulasi">
+                  <h3 style="color: #dc2626;">Sistem Peredaran Darah</h3>
+              </div>
+              <div class="drop-zone" data-category="respirasi_ekskresi">
+                  <h3 style="color: #0284c7;">Sistem Pernapasan / Ekskresi</h3>
+              </div>
+          </div>
+      </div>
+
+      <!-- ================= LEVEL 2 ================= -->
+      <div id="level2" class="game-level">
+          <div class="drag-container">
+              <div class="draggable" draggable="true" id="l2-1" data-category="ptialin">Ubah Amilum ke Glukosa</div>
+              <div class="draggable" draggable="true" id="l2-2" data-category="pepsin">Memecah Protein ke Pepton</div>
+              <div class="draggable" draggable="true" id="l2-3" data-category="eritrosit">Mengangkut Oksigen (O2)</div>
+              <div class="draggable" draggable="true" id="l2-4" data-category="trombosit">Pembekuan Darah Saat Luka</div>
+              <div class="draggable" draggable="true" id="l2-5" data-category="ptialin">Enzim Kelenjar Ludah</div>
+              <div class="draggable" draggable="true" id="l2-6" data-category="pepsin">Enzim Asam Lambung</div>
+              <div class="draggable" draggable="true" id="l2-7" data-category="eritrosit">Mengandung Hemoglobin</div>
+              <div class="draggable" draggable="true" id="l2-8" data-category="trombosit">Keping-keping Darah</div>
+          </div>
+
+          <div class="drop-container">
+              <div class="drop-zone" data-category="ptialin">
+                  <h3 style="color: #8b5cf6;">Enzim Ptialin</h3>
+              </div>
+              <div class="drop-zone" data-category="pepsin">
+                  <h3 style="color: #d97706;">Enzim Pepsin</h3>
+              </div>
+              <div class="drop-zone" data-category="eritrosit">
+                  <h3 style="color: #16a34a;">Eritrosit</h3>
+              </div>
+              <div class="drop-zone" data-category="trombosit">
+                  <h3 style="color: #0284c7;">Trombosit</h3>
+              </div>
+          </div>
+      </div>
+
+      <!-- ================= LEVEL 3 ================= -->
+      <div id="level3" class="game-level">
+          <div class="drag-container">
+              <div class="draggable" draggable="true" id="l3-1" data-category="ginjal">Urine Primer & Sekunder</div>
+              <div class="draggable" draggable="true" id="l3-2" data-category="paru">Karbondioksida (CO2)</div>
+              <div class="draggable" draggable="true" id="l3-3" data-category="kulit">Keringat & Garam Sisa</div>
+              <div class="draggable" draggable="true" id="l3-4" data-category="hati">Zat Warna Empedu (Bilirubin)</div>
+              <div class="draggable" draggable="true" id="l3-5" data-category="ginjal">Penyaringan Cairan Darah</div>
+              <div class="draggable" draggable="true" id="l3-6" data-category="paru">Uap Air (H2O) saat Napas</div>
+              <div class="draggable" draggable="true" id="l3-7" data-category="kulit">Pengatur Suhu Tubuh</div>
+              <div class="draggable" draggable="true" id="l3-8" data-category="hati">Penawar Racun & Urea</div>
+          </div>
+
+          <div class="drop-container">
+              <div class="drop-zone" data-category="ginjal">
+                  <h3 style="color: #ea580c;">Organ Ginjal</h3>
+              </div>
+              <div class="drop-zone" data-category="paru">
+                  <h3 style="color: #0284c7;">Organ Paru-Paru</h3>
+              </div>
+              <div class="drop-zone" data-category="kulit">
+                  <h3 style="color: #ca8a04;">Organ Kulit</h3>
+              </div>
+              <div class="drop-zone" data-category="hati">
+                  <h3 style="color: #9333ea;">Organ Hati</h3>
+              </div>
+          </div>
+      </div>
+
+      <!-- Score Board -->
+      <div class="score-board">Progres Level Ini: <span id="score">0</span> / <span id="total-score">8</span></div>
+      <button class="reset-btn" onclick="resetCurrentLevel()">Ulangi Level Ini</button>
+    </div>
+
+    <!-- HALAMAN UJIAN SUMATIF -->
+    <div id="ujian" class="content-page">
+      <button class="btn-back" onclick="exitExam()"><i class="fa-solid fa-arrow-left"></i> Kembali ke Menu</button>
+      
+      <div class="page-title">
+        <h2><i class="fa-solid fa-award"></i> Ujian Sumatif Bab 2</h2>
+        <div id="timer-box" class="timer-container" style="display: none;">
+          <i class="fa-solid fa-clock"></i> <span id="timer">10:00</span>
+        </div>
+      </div>
+
+      <!-- TAMPILAN AWAL UJIAN -->
+      <div id="exam-start-card" style="text-align: center; padding: 20px;">
+        <i class="fa-solid fa-stopwatch" style="font-size: 4rem; color: var(--accent-ujian); margin-bottom: 15px;"></i>
+        <h3>Siap Memulai Ujian Sumatif Bab 2: Struktur & Fungsi Tubuh Makhluk Hidup?</h3>
+        <p style="margin: 15px 0; color: #4a5568;">
+          Ujian ini terdiri dari <b>10 soal pilihan ganda</b> dengan batas waktu mengerjakan selama <b>10 menit</b>.<br>
+          Pastikan Anda menjawab seluruh soal sebelum waktu habis!
+        </p>
+        <button class="start-btn" onclick="startExam()"><i class="fa-solid fa-play"></i> Mulai Ujian Sekarang</button>
+      </div>
+
+      <!-- FORM SOAL UJIAN -->
+      <form id="quiz-form" style="display: none;">
+        
+        <div class="question-block">
+          <p><b>1. Urutan saluran pencernaan makanan pada manusia dari awal hingga akhir yang benar adalah...</b></p>
+          <div class="options">
+            <label><input type="radio" name="u1" value="A"> A. Mulut &rarr; Kerongkongan &rarr; Lambung &rarr; Usus Halus &rarr; Usus Besar &rarr; Anus</label>
+            <label><input type="radio" name="u1" value="B"> B. Mulut &rarr; Tenggorokan &rarr; Lambung &rarr; Usus Besar &rarr; Usus Halus &rarr; Anus</label>
+            <label><input type="radio" name="u1" value="C"> C. Mulut &rarr; Lambung &rarr; Kerongkongan &rarr; Usus Halus &rarr; Usus Besar &rarr; Anus</label>
+            <label><input type="radio" name="u1" value="D"> D. Mulut &rarr; Kerongkongan &rarr; Usus Halus &rarr; Lambung &rarr; Usus Besar &rarr; Anus</label>
+          </div>
+        </div>
+
+        <div class="question-block">
+          <p><b>2. Asam Klorida (HCl) yang dihasilkan di dalam organ lambung berfungsi untuk...</b></p>
+          <div class="options">
+            <label><input type="radio" name="u2" value="A"> A. Mengemulsikan molekul lemak</label>
+            <label><input type="radio" name="u2" value="B"> B. Membunuh kuman penyakit dan mengaktifkan pepsinogen menjadi pepsin</label>
+            <label><input type="radio" name="u2" value="C"> C. Memecah karbohidrat menjadi molekul glukosa</label>
+            <label><input type="radio" name="u2" value="D"> D. Menyerap sari-sari makanan ke dalam aliran darah</label>
+          </div>
+        </div>
+
+        <div class="question-block">
+          <p><b>3. Bagian darah yang berfungsi membawa sari-sari makanan, hormon, serta sisa metabolisme adalah...</b></p>
+          <div class="options">
+            <label><input type="radio" name="u3" value="A"> A. Sel darah merah</label>
+            <label><input type="radio" name="u3" value="B"> B. Sel darah putih</label>
+            <label><input type="radio" name="u3" value="C"> C. Plasma darah</label>
+            <label><input type="radio" name="u3" value="D"> D. Keping darah</label>
+          </div>
+        </div>
+
+        <div class="question-block">
+          <p><b>4. Mengapa bagian bilik kiri (ventrikel kiri) jantung memiliki dinding otot yang paling tebal dibandingkan ruang jantung lainnya?</b></p>
+          <div class="options">
+            <label><input type="radio" name="u4" value="A"> A. Karena menerima darah kaya CO2 dari seluruh tubuh</label>
+            <label><input type="radio" name="u4" value="B"> B. Karena harus memompa darah dengan tekanan kuat ke seluruh tubuh</label>
+            <label><input type="radio" name="u4" value="C"> C. Karena memompa darah berjarak pendek menuju organ paru-paru</label>
+            <label><input type="radio" name="u4" value="D"> D. Karena berfungsi menyimpan cadangan darah oksigen</label>
+          </div>
+        </div>
+
+        <div class="question-block">
+          <p><b>5. Perhatikan ciri-ciri pembuluh darah berikut: dinding tipis dan kurang elastis, memiliki banyak katup, serta mengalirkan darah kembali menuju jantung. Pembuluh darah yang dimaksud adalah...</b></p>
+          <div class="options">
+            <label><input type="radio" name="u5" value="A"> A. Arteri / Nadi</label>
+            <label><input type="radio" name="u5" value="B"> B. Vena / Balik</label>
+            <label><input type="radio" name="u5" value="C"> C. Kapiler</label>
+            <label><input type="radio" name="u5" value="D"> D. Aorta</label>
+          </div>
+        </div>
+
+        <div class="question-block">
+          <p><b>6. Urutan jalur pernapasan manusia saat menghirup udara dari luar yang benar adalah...</b></p>
+          <div class="options">
+            <label><input type="radio" name="u6" value="A"> A. Rongga Hidung &rarr; Trakea &rarr; Laring &rarr; Bronkus &rarr; Alveolus</label>
+            <label><input type="radio" name="u6" value="B"> B. Rongga Hidung &rarr; Faring/Laring &rarr; Trakea &rarr; Bronkus &rarr; Alveolus</label>
+            <label><input type="radio" name="u6" value="C"> C. Rongga Hidung &rarr; Bronkus &rarr; Trakea &rarr; Alveolus</label>
+            <label><input type="radio" name="u6" value="D"> D. Rongga Hidung &rarr; Alveolus &rarr; Trakea &rarr; Bronkus</label>
+          </div>
+        </div>
+
+        <div class="question-block">
+          <p><b>7. Proses pertukaran gas O2 dari udara dengan CO2 dari darah di alveolus terjadi melalui mekanisme...</b></p>
+          <div class="options">
+            <label><input type="radio" name="u7" value="A"> A. Osmosis</label>
+            <label><input type="radio" name="u7" value="B"> B. Difusi</label>
+            <label><input type="radio" name="u7" value="C"> C. Peristaltik</label>
+            <label><input type="radio" name="u7" value="D"> D. Filtrasi</label>
+          </div>
+        </div>
+
+        <div class="question-block">
+          <p><b>8. Organ ekskresi penyaring darah yang mengeluarkan zat sisa berupa air dan garam-garam mineral dalam bentuk keringat serta menjaga suhu tubuh adalah...</b></p>
+          <div class="options">
+            <label><input type="radio" name="u8" value="A"> A. Kulit</label>
+            <label><input type="radio" name="u8" value="B"> B. Ginjal</label>
+            <label><input type="radio" name="u8" value="C"> C. Paru-paru</label>
+            <label><input type="radio" name="u8" value="D"> D. Hati</label>
+          </div>
+        </div>
+
+        <div class="question-block">
+          <p><b>9. Zat sisa pembakaran/metabolisme sel yang diekskresikan atau dikeluarkan melalui pernapasan paru-paru adalah...</b></p>
+          <div class="options">
+            <label><input type="radio" name="u9" value="A"> A. Urea dan Garam mineral</label>
+            <label><input type="radio" name="u9" value="B"> B. Karbondioksida (CO2) dan uap air (H2O)</label>
+            <label><input type="radio" name="u9" value="C"> C. Amonia dan Zat warna empedu</label>
+            <label><input type="radio" name="u9" value="D"> D. Asam Urat dan Asam Klorida</label>
+          </div>
+        </div>
+
+        <div class="question-block">
+          <p><b>10. Tahap awal pembentukan urine pada ginjal yang terjadi di dalam Badan Malpighi (Glomerulus) dinamakan...</b></p>
+          <div class="options">
+            <label><input type="radio" name="u10" value="A"> A. Reabsorpsi (Penyerapan kembali)</label>
+            <label><input type="radio" name="u10" value="B"> B. Augmentasi (Pengeluaran zat sisa)</label>
+            <label><input type="radio" name="u10" value="C"> C. Filtrasi (Penyaringan darah)</label>
+            <label><input type="radio" name="u10" value="D"> D. Dehidrasi</label>
+          </div>
+        </div>
+
+        <button type="button" class="submit-btn" onclick="submitExam(false)">Selesai & Kumpulkan Jawaban</button>
+      </form>
+
+      <div id="exam-result" class="result-box"></div>
+    </div>
+  </main>
+
+  <!-- FOOTER PENGEMBANG -->
+  <footer>
+    Pengembang: <b>Anton Adiwijaya, S.Pd.</b> | Copyright © All rights reserved.
+  </footer>
+
+  <script>
+    // Navigasi Halaman Interaktif
+    const menuCards = document.querySelectorAll('.menu-card');
+    const pages = document.querySelectorAll('.content-page');
+    const mainMenuContainer = document.getElementById('main-menu-container');
+
+    menuCards.forEach(card => {
+      card.addEventListener('click', () => {
+        const targetId = card.getAttribute('data-target');
+        openPage(targetId);
+      });
+    });
+
+    function openPage(targetId) {
+      mainMenuContainer.style.display = 'none';
+      pages.forEach(page => page.style.display = 'none');
+      const targetPage = document.getElementById(targetId);
+      if (targetPage) {
+        targetPage.style.display = 'block';
+      }
+    }
+
+    function showMainMenu() {
+      pages.forEach(page => page.style.display = 'none');
+      mainMenuContainer.style.display = 'flex';
+    }
+
+    // Switch Tab pada Materi
+    function switchTab(tabId, event) {
+      document.querySelectorAll('#materi .tab-btn').forEach(btn => btn.classList.remove('active'));
+      document.querySelectorAll('#materi .tab-content').forEach(content => content.classList.remove('active'));
+      
+      event.target.classList.add('active');
+      document.getElementById(tabId).classList.add('active');
+    }
+
+    // Penilaian LKPD (15 Soal Total)
+    function checkLKPD() {
+      // Kunci Jawaban Bab 2
+      const keys = {
+        // Aktivitas 1
+        lk_a1_1: 'mulut',
+        lk_a1_2: 'ptialin',
+        lk_a1_3: 'usus_halus',
+        lk_a1_4: 'pepsin',
+        lk_a1_5: 'usus_besar',
+        // Aktivitas 2
+        lk_a2_1: 'eritrosit',
+        lk_a2_2: 'leukosit',
+        lk_a2_3: 'trombosit',
+        lk_a2_4: 'arteri',
+        lk_a2_5: 'vena',
+        // Aktivitas 3
+        lk_a3_1: 'ginjal',
+        lk_a3_2: 'paru',
+        lk_a3_3: 'kulit',
+        lk_a3_4: 'hati',
+        lk_a3_5: 'paru'
+      };
+
+      let answeredCount = 0;
+      let scoreCount = 0;
+      const total = Object.keys(keys).length;
+
+      for (let name in keys) {
+        const selected = document.querySelector(`input[name="${name}"]:checked`);
+        if (selected) {
+          answeredCount++;
+          if (selected.value === keys[name]) {
+            scoreCount++;
+          }
+        }
+      }
+
+      const resultBox = document.getElementById('lkpd-result');
+      resultBox.style.display = 'block';
+
+      if (answeredCount < total) {
+        resultBox.style.background = '#fff5f5';
+        resultBox.style.color = '#9b2c2c';
+        resultBox.style.border = '2px solid #f56565';
+        resultBox.innerHTML = `<b>Peringatan:</b> Anda baru mengisi <b>${answeredCount}</b> dari ${total} pertanyaan. Mohon lengkapi seluruh isian pada Aktivitas 1, 2, dan 3!`;
+        return;
+      }
+
+      const finalScore = Math.round((scoreCount / total) * 100);
+
+      resultBox.style.background = finalScore >= 70 ? '#e6fffa' : '#fff5f5';
+      resultBox.style.color = finalScore >= 70 ? '#234e52' : '#9b2c2c';
+      resultBox.style.border = finalScore >= 70 ? '2px solid #38b2ac' : '2px solid #f56565';
+
+      resultBox.innerHTML = `
+        <b>Hasil Pengumpulan LKPD:</b><br>
+        Anda menjawab benar <b>${scoreCount}</b> dari ${total} isian.<br>
+        <p style="font-size: 1.2rem; margin-top: 5px;">Nilai Akhir LKPD: <b>${finalScore} / 100</b></p>
+        <small style="display:block; margin-top:5px;">${finalScore >= 70 ? 'Sangat Luar Biasa! Pemahaman Anda mengenai Struktur dan Fungsi Tubuh Makhluk Hidup sangat baik.' : 'Periksa kembali pengerjaanmu dan pelajari lagi materi Bab 2.'}</small>
+      `;
+    }
+
+    // Umpan balik Latihan Soal
+    function checkLatihan(btn, isCorrect, text) {
+      const parent = btn.closest('.question-block');
+      const feedback = parent.querySelector('.feedback');
+      
+      if(isCorrect) {
+        feedback.style.color = '#27ae60';
+      } else {
+        feedback.style.color = '#e74c3c';
+      }
+      feedback.innerText = text;
+    }
+
+    // LOGIKA GAME INTERAKTIF (DRAG AND DROP)
+    let currentLevel = 1;
+
+    function switchLevel(levelNum) {
+      currentLevel = levelNum;
+      
+      // Update Tab UI
+      document.querySelectorAll('#game .tab-btn').forEach((btn, index) => {
+        btn.classList.toggle('active', index + 1 === levelNum);
+      });
+
+      // Update Active Level Display
+      document.querySelectorAll('.game-level').forEach((lvl, index) => {
+        lvl.classList.toggle('active', index + 1 === levelNum);
+      });
+
+      updateScoreBoard();
+    }
+
+    function updateScoreBoard() {
+      const activeLevelEl = document.getElementById(`level${currentLevel}`);
+      if (!activeLevelEl) return;
+      const totalItems = activeLevelEl.querySelectorAll('.draggable').length;
+      const correctItems = activeLevelEl.querySelectorAll('.draggable.correct').length;
+
+      document.getElementById('score').innerText = correctItems;
+      document.getElementById('total-score').innerText = totalItems;
+    }
+
+    function resetCurrentLevel() {
+      const activeLevelEl = document.getElementById(`level${currentLevel}`);
+      if (!activeLevelEl) return;
+      const dragContainer = activeLevelEl.querySelector('.drag-container');
+      const draggables = activeLevelEl.querySelectorAll('.draggable');
+
+      draggables.forEach(item => {
+        item.classList.remove('correct', 'incorrect');
+        item.setAttribute('draggable', 'true');
+        dragContainer.appendChild(item);
+      });
+
+      updateScoreBoard();
+    }
+
+    // Event Handler Drag and Drop
+    document.addEventListener('dragstart', (e) => {
+      if (e.target.classList.contains('draggable')) {
+        e.dataTransfer.setData('text/plain', e.target.id);
+      }
+    });
+
+    document.addEventListener('dragover', (e) => {
+      if (e.target.closest('.drop-zone')) {
+        e.preventDefault();
+      }
+    });
+
+    document.addEventListener('drop', (e) => {
+      const dropZone = e.target.closest('.drop-zone');
+      if (!dropZone) return;
+
+      e.preventDefault();
+      const id = e.dataTransfer.getData('text/plain');
+      const draggedElement = document.getElementById(id);
+
+      if (!draggedElement) return;
+
+      const itemCategory = draggedElement.getAttribute('data-category');
+      const zoneCategory = dropZone.getAttribute('data-category');
+
+      if (itemCategory === zoneCategory && !dropZone.contains(draggedElement)) {
+        dropZone.appendChild(draggedElement);
+        draggedElement.classList.add('correct');
+        draggedElement.classList.remove('incorrect');
+        draggedElement.setAttribute('draggable', 'false');
+
+        updateScoreBoard();
+
+        const activeLevelEl = document.getElementById(`level${currentLevel}`);
+        const totalItems = activeLevelEl.querySelectorAll('.draggable').length;
+        const correctItems = activeLevelEl.querySelectorAll('.draggable.correct').length;
+
+        if (correctItems === totalItems) {
+          setTimeout(() => alert(`Selamat! Kamu berhasil menyelesaikan Level ${currentLevel}!`), 200);
+        }
+      } else if (itemCategory !== zoneCategory) {
+        draggedElement.classList.add('incorrect');
+        setTimeout(() => draggedElement.classList.remove('incorrect'), 500);
+      }
+    });
+
+    // LOGIKA UJIAN SUMATIF DAN TIMER
+    let timerInterval = null;
+    let timeRemaining = 600; // 10 Menit = 600 detik
+    const keyAnswers = {
+      u1: 'A', u2: 'B', u3: 'C', u4: 'B', u5: 'B',
+      u6: 'B', u7: 'B', u8: 'A', u9: 'B', u10: 'C'
+    };
+
+    function startExam() {
+      document.getElementById('exam-start-card').style.display = 'none';
+      document.getElementById('quiz-form').style.display = 'block';
+      document.getElementById('timer-box').style.display = 'flex';
+      document.getElementById('exam-result').style.display = 'none';
+      
+      timeRemaining = 600;
+      updateTimerDisplay();
+      
+      if (timerInterval) clearInterval(timerInterval);
+      
+      timerInterval = setInterval(() => {
+        timeRemaining--;
+        updateTimerDisplay();
+
+        if (timeRemaining <= 60) {
+          document.getElementById('timer-box').classList.add('timer-warning');
+        }
+
+        if (timeRemaining <= 0) {
+          clearInterval(timerInterval);
+          alert('Waktu ujian telah habis! Jawaban Anda disubmit secara otomatis.');
+          submitExam(true);
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const minutes = Math.floor(timeRemaining / 60);
+      const seconds = timeRemaining % 60;
+      const formattedTime = `${minutes < 10 ? '0' : ''}${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+      document.getElementById('timer').innerText = formattedTime;
+    }
+
+    function exitExam() {
+      if (timerInterval) clearInterval(timerInterval);
+      document.getElementById('quiz-form').reset();
+      document.getElementById('quiz-form').style.display = 'none';
+      document.getElementById('timer-box').style.display = 'none';
+      document.getElementById('timer-box').classList.remove('timer-warning');
+      document.getElementById('exam-start-card').style.display = 'block';
+      document.getElementById('exam-result').style.display = 'none';
+      showMainMenu();
+    }
+
+    function submitExam(isAutoSubmit = false) {
+      if (timerInterval) clearInterval(timerInterval);
+
+      let correctCount = 0;
+      const totalQuestions = Object.keys(keyAnswers).length;
+
+      for (let key in keyAnswers) {
+        const selected = document.querySelector(`input[name="${key}"]:checked`);
+        if (selected && selected.value === keyAnswers[key]) {
+          correctCount++;
+        }
+      }
+
+      const finalScore = (correctCount / totalQuestions) * 100;
+      const resultBox = document.getElementById('exam-result');
+      
+      document.getElementById('quiz-form').style.display = 'none';
+      document.getElementById('timer-box').style.display = 'none';
+      resultBox.style.display = 'block';
+
+      if (finalScore >= 75) {
+        resultBox.style.background = '#e6fffa';
+        resultBox.style.color = '#234e52';
+        resultBox.style.border = '2px solid #38b2ac';
+      } else {
+        resultBox.style.background = '#fff5f5';
+        resultBox.style.color = '#9b2c2c';
+        resultBox.style.border = '2px solid #f56565';
+      }
+
+      resultBox.innerHTML = `
+        <h2 style="margin-bottom: 10px;">${isAutoSubmit ? 'Waktu Habis - Hasil Ujian' : 'Hasil Ujian Sumatif'}</h2>
+        <p style="font-size: 1.3rem; font-weight: bold; margin-bottom: 8px;">Nilai Akhir: ${finalScore} / 100</p>
+        <p>Jumlah Benar: <b>${correctCount}</b> dari ${totalQuestions} Soal</p>
+        <p style="margin-top: 10px;">${finalScore >= 75 ? ' Selamat! Anda telah mencapai Ketuntasan Minimal (KKTP).' : ' Tetap semangat! Pelajari kembali materi dan coba ujian lagi.'}</p>
+        <button class="start-btn" style="margin-top: 15px; background: var(--primary);" onclick="resetExamUI()"><i class="fa-solid fa-rotate-right"></i> Coba Ujian Lagi</button>
+      `;
+    }
+
+    function resetExamUI() {
+      document.getElementById('quiz-form').reset();
+      document.getElementById('exam-result').style.display = 'none';
+      document.getElementById('timer-box').classList.remove('timer-warning');
+      document.getElementById('exam-start-card').style.display = 'block';
+    }
+
+    // Inisialisasi awal skor game
+    updateScoreBoard();
+  </script>
+</body>
+</html>
